@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLAKY — Crack it open. | Small-Batch Fudge Brownies & New-york style Cookie</title>
+  <meta name="description" content="Fudgy. FLAKY. Fresh. Small-batch FLAKY crinkle-top fudge brownies and New-york style cookie baked fresh in Islamabad/Rawalpindi. Order in two taps." />
+
+  <!-- Google Fonts: Fraunces (Expressive Italic Serif) & DM Sans (Clean Rounded UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,500&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,50,1,700;1,9..144,100,1,600;1,9..144,100,1,800;1,9..144,100,1,900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN for rapid responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. BRAND DESIGN TOKENS (EDIT COLORS, FONTS & RADII HERE)
+       ========================================================================== */
+    :root {
+      /* Brand Color System — Calibrated to match your studio photography backdrop */
+      --bg-tan: #D4B392;          /* Primary brand tan */
+      --bg-studio: #DFBA8E;       /* Seamless studio shoot backdrop match */
+      --bg-peach: #EBCB9C;        /* Lighter warm peach/caramel highlight */
+      --cream: #F3E9D8;           /* Card surfaces & light text on espresso */
+      --cocoa: #3A1F14;           /* Primary typography & primary CTA buttons */
+      --espresso: #1E120D;        /* Deep espresso dark sections, marquee & footer */
+      --sage: #8FAA6F;            /* Signature mint/sage shard accent */
+      --teal: #2F7F66;            /* Giveaway & promo badge accent */
+
+      /* Derived Accessible Tints & Shadows */
+      --cocoa-muted: rgba(58, 31, 20, 0.78);
+      --cocoa-border: rgba(58, 31, 20, 0.16);
+      --shadow-cocoa: 0 18px 40px -12px rgba(30, 18, 13, 0.24);
+      --shadow-card: 0 12px 30px -8px rgba(58, 31, 20, 0.14);
+
+      /* Typography */
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radii */
+      --radius-card: 26px;
+      --radius-pill: 9999px;
+    }
+
+    /* ==========================================================================
+       2. BASE STYLES & TYPOGRAPHY
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-studio);
+      color: var(--cocoa);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-flaky {
+      font-family: var(--font-serif);
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+    }
+
+    .micro-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       3. DESKTOP CURSOR-FOLLOW WARM GLOW & AMBIENT TEXTURE
+       ========================================================================== */
+    #cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(235, 203, 156, 0.46) 0%, rgba(143, 170, 111, 0.12) 40%, rgba(223, 186, 142, 0) 70%);
+      transform: translate3d(-50%, -50%, 0);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      #cursor-glow {
+        opacity: 1;
+      }
+    }
+
+    /* Subtle organic grain overlay for warm boutique bakery feel */
+    .bakery-grain {
+      background-image: radial-gradient(rgba(58, 31, 20, 0.04) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    /* Seamless studio photo blending into warm tan backdrop */
+    .studio-photo-blend {
+      background-color: var(--bg-studio);
+      border-radius: 24px;
+    }
+
+    /* ==========================================================================
+       4. HERO FLOAT, FALLING SALT FLAKES & MARQUEE ANIMATIONS
+       ========================================================================== */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(0.7deg); }
+    }
+
+    .hero-float {
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* ==========================================================================
+       5. PRODUCT CARDS (3D TILT + SMOOTH PHOTO ZOOM)
+       ========================================================================== */
+    .product-card {
+      background-color: var(--cream);
+      border-radius: var(--radius-card);
+      border: 1.5px solid var(--cocoa-border);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-cocoa);
+    }
+
+    .product-media-wrap {
+      overflow: hidden;
+      border-radius: 20px;
+      background-color: var(--bg-studio);
+      position: relative;
+    }
+
+    .product-media-inner {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-media-inner {
+      transform: scale(1.065);
+    }
+
+    /* ==========================================================================
+       6. "CRACK IT OPEN" INTERACTIVE SPLIT REVEAL (USING REAL flaky_square.jpg)
+       ========================================================================== */
+    .crack-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: var(--shadow-cocoa);
+      background-color: var(--espresso);
+      border: 2px solid rgba(58, 31, 20, 0.2);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .crack-half-left,
+    .crack-half-right {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      z-index: 3;
+      background-color: var(--bg-tan);
+    }
+
+    /* Jagged vertical crack running right down the center of the FLAKY square */
+    .crack-half-left {
+      clip-path: polygon(0 0, 52% 0, 47% 24%, 55% 48%, 46% 73%, 53% 100%, 0 100%);
+    }
+
+    .crack-half-right {
+      clip-path: polygon(51.5% 0, 100% 0, 100% 100%, 52.5% 100%, 45.5% 73%, 54.5% 48%, 46.5% 24%);
+    }
+
+    /* ==========================================================================
+       7. SCROLL REVEAL & ACCESSIBILITY REDUCED MOTION
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      #salt-canvas, #cursor-glow {
+        display: none !important;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-tan);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--cocoa);
+      border-radius: 999px;
+      border: 2px solid var(--bg-tan);
+    }
+  </style>
+</head>
+
+<body class="bakery-grain relative selection:bg-[#3A1F14] selection:text-[#F3E9D8]">
+
+  <!-- Desktop Cursor-Follow Glow -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. STICKY HEADER (REAL FLAKY LOGO + NAV + CART TRIGGER + ORDER NOW)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 transition-all duration-300 bg-[#DFBA8E]/92 backdrop-blur-md border-b border-[#3A1F14]/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+      
+      <!-- Real Attached FLAKY Logo (flaky_square_2.jpg with fallback to flaky_square.jpg) -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3A1F14] rounded-2xl p-1" aria-label="FLAKY Home">
+        <div class="relative flex items-center gap-2.5">
+          <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl overflow-hidden bg-[#D4B392] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <img
+              src="flaky_square_2.jpg"
+              alt="FLAKY cracked crinkle-top brownie logo with mint shard"
+              class="w-full h-full object-cover scale-[1.22]"
+              onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='flaky_square.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}"
+            />
+            <!-- Fallback icon only if both logo files missing -->
+            <svg style="display:none;" width="40" height="40" viewBox="0 0 64 64" fill="none">
+              <rect x="10" y="10" width="32" height="44" rx="6" fill="#3A1F14"/>
+              <path d="M44 11L56 16L50 30L40 22L44 11Z" fill="#8FAA6F"/>
+            </svg>
+          </div>
+          <span class="sr-only">FLAKY</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-[#3A1F14]" aria-label="Primary Navigation">
+        <a href="#menu" class="hover:text-[#2F7F66] transition-colors py-2">Menu</a>
+        <a href="#crack-open" class="hover:text-[#2F7F66] transition-colors py-2">The Crackle</a>
+        <a href="#story" class="hover:text-[#2F7F66] transition-colors py-2">Our Story</a>
+        <a href="#giveaway" class="hover:text-[#2F7F66] transition-colors py-2 flex items-center gap-1.5">
+          Giveaway
+          <span class="inline-block w-2 h-2 rounded-full bg-[#2F7F66]"></span>
+        </a>
+        <a href="#order" class="hover:text-[#2F7F66] transition-colors py-2">How to Order</a>
+      </nav>
+
+      <!-- Header Actions: Order Bag Counter + Prominent Order Now Button -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="toggleCartDrawer(true)"
+          class="relative inline-flex items-center gap-2 bg-[#F3E9D8] hover:bg-[#EBCB9C] text-[#3A1F14] font-bold text-sm px-3.5 py-2.5 rounded-full border border-[#3A1F14]/20 transition-all shadow-sm cursor-pointer"
+          aria-label="Open your order box"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Box</span>
+          <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold rounded-full bg-[#8FAA6F] text-[#1E120D]">
+            0
+          </span>
+        </button>
+
+        <a
+          href="#menu"
+          class="inline-flex items-center justify-center bg-[#3A1F14] hover:bg-[#1E120D] text-[#F3E9D8] font-bold text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-md transition-transform active:scale-95"
+        >
+          Order Now
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-full bg-[#F3E9D8]/80 text-[#3A1F14] border border-[#3A1F14]/15"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle Menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-[#F3E9D8] border-b border-[#3A1F14]/15 px-5 py-5 space-y-3 shadow-xl">
+      <a href="#menu" onclick="toggleMobileMenu(false)" class="block py-2 text-lg font-bold text-[#3A1F14]">Menu — Brownies & Cookies</a>
+      <a href="#crack-open" onclick="toggleMobileMenu(false)" class="block py-2 text-lg font-bold text-[#3A1F14]">Crack It Open</a>
+      <a href="#story" onclick="toggleMobileMenu(false)" class="block py-2 text-lg font-bold text-[#3A1F14]">Our Story</a>
+      <a href="#giveaway" onclick="toggleMobileMenu(false)" class="block py-2 text-lg font-bold text-[#2F7F66]">Free Brownies?! Giveaway</a>
+      <a href="#order" onclick="toggleMobileMenu(false)" class="block py-2 text-lg font-bold text-[#3A1F14]">How to Order & Pickup</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO SECTION (REAL SEA-SALTED CRINKLE STACK + FALLING SALT FLAKES)
+       ======================================================================== -->
+  <section id="top" class="relative min-h-[calc(100vh-5rem)] flex items-center overflow-hidden pt-6 pb-14 sm:py-12">
+    <!-- Ambient Falling Flaky Sea-Salt Particles Canvas -->
+    <canvas id="salt-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10" aria-hidden="true"></canvas>
+
+    <!-- Warm studio radial glow behind hero product so photo blends seamlessly into #DFBA8E -->
+    <div class="absolute top-1/2 right-0 -translate-y-1/2 w-[90vw] max-w-[680px] aspect-square rounded-full bg-[#EBCB9C]/50 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full relative z-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-6 text-center lg:text-left space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F3E9D8]/85 border border-[#3A1F14]/15 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#8FAA6F]"></span>
+            <span class="micro-label text-[#3A1F14]">Fudgy. Flaky. Fresh.</span>
+          </div>
+
+          <h1 class="font-serif-flaky italic font-black text-[3.1rem] sm:text-6xl lg:text-[4.65rem] leading-[0.96] tracking-tight text-[#3A1F14]">
+            That crackle,<br />
+            <span class="relative inline-block">
+              though.
+              <!-- Sage underline accent -->
+              <svg class="w-full h-3.5 -mt-1 text-[#8FAA6F]" viewBox="0 0 220 14" fill="none" preserveAspectRatio="none">
+                <path d="M3 10C58 3 152 2 217 9" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-[#3A1F14]/90 max-w-lg mx-auto lg:mx-0 leading-relaxed font-medium">
+            Paper-thin glossy crinkle tops. Dense, unapologetically fudgy centres. Finished with flaky sea salt. Fresh batches. Zero boring.
+          </p>
+
+          <!-- Primary & Secondary Hero CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+            <a
+              href="#menu"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#3A1F14] hover:bg-[#1E120D] text-[#F3E9D8] font-bold text-base px-8 py-4 rounded-full shadow-lg transition-all hover:-translate-y-0.5 active:scale-95"
+            >
+              <span>Order now</span>
+              <svg class="w-5 h-5 text-[#8FAA6F]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a
+              href="#menu"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F3E9D8]/90 hover:bg-[#F3E9D8] text-[#3A1F14] font-bold text-base px-7 py-4 rounded-full border border-[#3A1F14]/20 transition-all"
+            >
+              See the menu
+            </a>
+          </div>
+
+          <!-- Small Trust Line -->
+          <p class="micro-label text-[#3A1F14]/80 pt-1">
+            Small-batch &middot; baked fresh &middot; crinkle-top fudge
+          </p>
+        </div>
+
+        <!-- Right Hero Product Photo: Real Sea-Salted Crinkle-Top Stack (Gemini_Generated_Image_cvii4kcvii4kcvii.jpg) -->
+        <div class="lg:col-span-6 flex justify-center">
+          <div id="hero-parallax" class="hero-float relative w-full max-w-[460px] sm:max-w-[540px]">
+            <div class="relative rounded-[32px] overflow-hidden studio-photo-blend shadow-[0_28px_60px_-15px_rgba(58,31,20,0.32)] border border-[#3A1F14]/12">
+              <img
+                src="Gemini_Generated_Image_cvii4kcvii4kcvii.jpg"
+                alt="Tall stack of FLAKY sea-salted crinkle-top fudgy brownies on warm tan studio backdrop"
+                class="w-full aspect-[4/3.6] object-cover object-center block"
+              />
+              <!-- Subtle bottom gradient vignette so floating badge sits cleanly -->
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#3A1F14]/35 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-4 left-4 inline-flex items-center gap-2 bg-[#F3E9D8]/95 backdrop-blur-xs text-[#3A1F14] px-4 py-2 rounded-full shadow-md border border-[#3A1F14]/15">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#8FAA6F]"></span>
+                <span class="text-xs font-extrabold tracking-wide uppercase">Sea-Salted Crinkle Stack</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. MARQUEE STRIP (DEEP ESPRESSO RIBBON)
+       ======================================================================== -->
+  <div class="marquee-wrap bg-[#1E120D] text-[#F3E9D8] py-4 border-y border-[#3A1F14] overflow-hidden select-none" aria-label="Brand highlights">
+    <div class="marquee-track">
+      <div class="flex items-center gap-8 px-4 text-sm sm:text-base font-extrabold tracking-[0.2em] uppercase">
+        <span>CRINKLE TOP</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>FUDGE CENTRE</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>FLAKY SALT</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>BAKED FRESH</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>CRINKLE TOP</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>FUDGE CENTRE</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>FLAKY SALT</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>BAKED FRESH</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+      </div>
+      <div class="flex items-center gap-8 px-4 text-sm sm:text-base font-extrabold tracking-[0.2em] uppercase" aria-hidden="true">
+        <span>CRINKLE TOP</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>FUDGE CENTRE</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>FLAKY SALT</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>BAKED FRESH</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>CRINKLE TOP</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>FUDGE CENTRE</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>FLAKY SALT</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+        <span>BAKED FRESH</span>
+        <span class="text-[#8FAA6F]">&bull;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4. MENU — THE STAR SECTION (GOURMET BROWNIES & STUFFED BAKERY COOKIES)
+       ======================================================================== -->
+  <section id="menu" class="py-16 sm:py-24 px-4 sm:px-6 relative z-20">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+        <span class="micro-label text-[#3A1F14]/80 block mb-2">Fresh Batches &middot; Zero Boring</span>
+        <h2 class="font-serif-flaky italic font-black text-4xl sm:text-6xl text-[#3A1F14] leading-tight">
+          Pick your addiction.
+        </h2>
+        <p class="mt-3 text-base sm:text-lg text-[#3A1F14]/85 font-medium">
+          Tap any treat to build your box, then send your order straight to WhatsApp or Instagram DM in two taps.
+        </p>
+      </div>
+
+      <!-- GROUP 1: FUDGE BROWNIES -->
+      <div class="mb-16 sm:mb-20">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-7 pb-3 border-b border-[#3A1F14]/20 reveal">
+          <div>
+            <span class="micro-label text-[#2F7F66]">Signature Squares</span>
+            <h3 class="font-serif-flaky italic font-extrabold text-3xl sm:text-4xl text-[#3A1F14] mt-0.5">
+              Fudge Brownies
+            </h3>
+          </div>
+          <span class="text-sm font-bold text-[#3A1F14]/80">Baked fresh to order &middot; PKR 350–450</span>
+        </div>
+
+        <div id="brownies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Rendered dynamically from MENU_ITEMS -->
+        </div>
+      </div>
+
+      <!-- GROUP 2: NEW-YORK STYLE COOKIE -->
+      <div>
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-7 pb-3 border-b border-[#3A1F14]/20 reveal">
+          <div>
+            <span class="micro-label text-[#2F7F66]">Thick &amp; Gooey</span>
+            <h3 class="font-serif-flaky italic font-extrabold text-3xl sm:text-4xl text-[#3A1F14] mt-0.5">
+              New-york style Cookie
+            </h3>
+          </div>
+          <span class="text-sm font-bold text-[#3A1F14]/80">Crisp edges, molten core &middot; PKR 350</span>
+        </div>
+
+        <div id="cookies-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-7 max-w-4xl mx-auto">
+          <!-- Rendered dynamically from MENU_ITEMS -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. "CRACK IT OPEN" INTERACTIVE SPLIT REVEAL (REAL LOGO -> MOLTEN COOKIE)
+       ======================================================================== -->
+  <section id="crack-open" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#EBCB9C]/55 border-y border-[#3A1F14]/15 relative z-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Interactive Split Stage -->
+        <div class="lg:col-span-6 reveal">
+          <div id="crack-stage" class="crack-stage" role="button" tabindex="0" aria-label="Interactive brownie split reveal — scroll or click to crack open">
+            
+            <!-- Underneath Revealed Macro Molten Double Chocolate Cookie Photo -->
+            <div class="absolute inset-0 flex flex-col items-center justify-end p-6 text-center bg-[#1E120D]">
+              <img
+                src="Gemini_Generated_Image_lv1blzlv1blzlv1b.jpg"
+                alt="Macro close-up of molten dark chocolate New-york style cookie oozing warm fudge"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1E120D]/85 via-transparent to-[#1E120D]/20"></div>
+
+              <div class="relative z-10 bg-[#1E120D]/85 backdrop-blur-sm px-5 py-3.5 rounded-2xl border border-[#F3E9D8]/20">
+                <span class="micro-label text-[#8FAA6F] block mb-0.5">100% Real Dark Couverture</span>
+                <p class="font-serif-flaky italic text-2xl sm:text-3xl text-[#F3E9D8] font-bold">
+                  Pure molten fudge.
+                </p>
+              </div>
+            </div>
+
+            <!-- Left Half of Real FLAKY Logo (flaky_square_2.jpg) -->
+            <div id="crack-left" class="crack-half-left">
+              <img
+                src="flaky_square_2.jpg"
+                alt=""
+                aria-hidden="true"
+                onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='flaky_square.jpg';}"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            <!-- Right Half of Real FLAKY Logo (flaky_square_2.jpg) -->
+            <div id="crack-right" class="crack-half-right">
+              <img
+                src="flaky_square_2.jpg"
+                alt=""
+                aria-hidden="true"
+                onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='flaky_square.jpg';}"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            <!-- Interactive Hint Pill -->
+            <div id="crack-hint" class="absolute bottom-4 right-4 z-20 bg-[#3A1F14] text-[#F3E9D8] text-xs font-extrabold px-4 py-2 rounded-full shadow-md pointer-events-none border border-[#F3E9D8]/20">
+              Scroll or tap to crack
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Copy & Three Signature Callouts -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <span class="micro-label text-[#2F7F66]">Anatomy of a FLAKY Bite</span>
+          <h2 class="font-serif-flaky italic font-black text-4xl sm:text-5xl text-[#3A1F14] leading-[1.05]">
+            Crack it open.
+          </h2>
+          <p class="text-base sm:text-lg text-[#3A1F14]/90 leading-relaxed font-medium">
+            Every batch is whipped long enough to shatter on top and pulled from the oven at the exact second the middle stays rich, dense, and fudgy.
+          </p>
+
+          <!-- 3 Signature Callouts -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="bg-[#F3E9D8] p-5 rounded-[22px] border border-[#3A1F14]/15 shadow-sm">
+              <span class="inline-block w-3 h-3 rounded-full bg-[#3A1F14] mb-2.5"></span>
+              <h3 class="font-extrabold text-lg text-[#3A1F14]">Crinkle top</h3>
+              <p class="text-sm text-[#3A1F14]/80 mt-1 leading-snug">
+                Glossy, tissue-thin meringue crust that shatters when you bite.
+              </p>
+            </div>
+
+            <div class="bg-[#F3E9D8] p-5 rounded-[22px] border border-[#3A1F14]/15 shadow-sm">
+              <span class="inline-block w-3 h-3 rounded-full bg-[#8FAA6F] mb-2.5"></span>
+              <h3 class="font-extrabold text-lg text-[#3A1F14]">Fudge centre</h3>
+              <p class="text-sm text-[#3A1F14]/80 mt-1 leading-snug">
+                Dense, dark cocoa richness—never dry, never cakey.
+              </p>
+            </div>
+
+            <div class="bg-[#F3E9D8] p-5 rounded-[22px] border border-[#3A1F14]/15 shadow-sm">
+              <span class="inline-block w-3 h-3 rounded-full bg-[#2F7F66] mb-2.5"></span>
+              <h3 class="font-extrabold text-lg text-[#3A1F14]">Flaky salt</h3>
+              <p class="text-sm text-[#3A1F14]/80 mt-1 leading-snug">
+                Crisp sea-salt crystals that cut the sweet and amplify the chocolate.
+              </p>
+            </div>
+          </div>
+
+          <!-- Visual Breakdown Preview Card: 07 The Flaky difference@1x.jpg -->
+          <div class="bg-[#F3E9D8] rounded-[24px] p-4 sm:p-5 border border-[#3A1F14]/15 shadow-sm flex flex-col sm:flex-row items-center gap-4">
+            <img
+              src="07 The Flaky difference@1x.jpg"
+              alt="Save this — The Flaky difference: 1 Crinkle top, 2 Fudge centre, 3 Flaky salt"
+              loading="lazy"
+              class="w-full sm:w-32 aspect-square rounded-2xl object-cover object-center shrink-0 border border-[#3A1F14]/15"
+            />
+            <div class="space-y-1 text-center sm:text-left">
+              <span class="micro-label text-[#2F7F66]">Save This Breakdown</span>
+              <p class="font-serif-flaky italic font-bold text-xl text-[#3A1F14]">The FLAKY difference.</p>
+              <p class="text-xs sm:text-sm text-[#3A1F14]/80 leading-relaxed">
+                1. Crinkle top you came for &middot; 2. Dense, melty fudge centre &middot; 3. Flaky sea salt flake by flake.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. OUR STORY (MBA STUDENT & PART-TIME HOME BAKER + SPECKLED PLATE STACK)
+       ======================================================================== -->
+  <section id="story" class="py-16 sm:py-24 px-4 sm:px-6 relative z-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="bg-[#F3E9D8] rounded-[32px] p-6 sm:p-10 lg:p-14 border border-[#3A1F14]/15 shadow-[0_20px_50px_-15px_rgba(58,31,20,0.18)] reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Photo Slot: Brownie Stack on Speckled Ceramic Plate (Gemini_Generated_Image_7b0sks7b0sks7b0s.jpg) -->
+          <div class="lg:col-span-5">
+            <div class="relative aspect-[4/3.6] rounded-[26px] overflow-hidden bg-[#DFBA8E] border-2 border-[#3A1F14]/15 shadow-lg">
+              <img
+                src="Gemini_Generated_Image_7b0sks7b0sks7b0s.jpg"
+                alt="FLAKY crinkle-top brownies stacked on a speckled ceramic plate"
+                loading="lazy"
+                class="w-full h-full object-cover object-center block"
+              />
+            </div>
+          </div>
+
+          <!-- First-Person Story Copy -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#8FAA6F]/25 text-[#3A1F14]">
+              <span class="micro-label">Our Story</span>
+            </div>
+
+            <h2 class="font-serif-flaky italic font-black text-3xl sm:text-5xl text-[#3A1F14] leading-tight">
+              MBA case studies by day. Crinkle-top obsession by night.
+            </h2>
+
+            <p class="text-base sm:text-lg text-[#3A1F14]/90 leading-relaxed font-medium">
+              Between full-time MBA lectures and late-night assignments, my kitchen became a test lab for one simple mission: baking the fudgiest, crunchiest-topped brownie in the twin cities. After dozens of butter-and-chocolate experiments shared with classmates and friends, FLAKY was born—small-batch, baked strictly to order, and never dry.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <div class="px-4 py-2.5 rounded-2xl bg-[#DFBA8E]/50 border border-[#3A1F14]/15">
+                <span class="block text-xs font-extrabold uppercase tracking-wider text-[#3A1F14]/70">Baked In</span>
+                <span class="font-bold text-sm text-[#3A1F14]">Islamabad / Rawalpindi</span>
+              </div>
+              <div class="px-4 py-2.5 rounded-2xl bg-[#DFBA8E]/50 border border-[#3A1F14]/15">
+                <span class="block text-xs font-extrabold uppercase tracking-wider text-[#3A1F14]/70">Batch Style</span>
+                <span class="font-bold text-sm text-[#3A1F14]">100% Fresh &amp; Made to Order</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. GIVEAWAY / COMMUNITY BANNER (WITH REAL GIVEAWAY POSTER)
+       ======================================================================== -->
+  <section id="giveaway" class="py-10 sm:py-16 px-4 sm:px-6 relative z-20">
+    <div class="max-w-6xl mx-auto reveal">
+      <div class="relative overflow-hidden rounded-[32px] bg-[#2F7F66] text-[#F3E9D8] p-7 sm:p-11 lg:p-12 shadow-[0_24px_50px_-15px_rgba(30,18,13,0.32)] border-2 border-[#3A1F14]">
+        
+        <!-- Decorative Sage & Cream Shapes -->
+        <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-[#8FAA6F]/25 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute -bottom-20 left-1/3 w-72 h-72 rounded-full bg-[#1E120D]/20 pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Giveaway Copy & Rules -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F3E9D8] text-[#1E120D]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#2F7F66] animate-pulse"></span>
+              <span class="micro-label">Community Drop &middot; Limited Time</span>
+            </div>
+
+            <h2 class="font-serif-flaky italic font-black text-4xl sm:text-5xl text-[#F3E9D8] leading-tight">
+              Free Brownies?! Giveaway.
+            </h2>
+
+            <p class="text-lg sm:text-xl text-[#F3E9D8]/95 font-medium max-w-2xl leading-relaxed">
+              Win a <strong class="underline decoration-[#8FAA6F] decoration-4 underline-offset-4">free box of 2 brownies</strong>. Follow <a href="https://instagram.com/flakypakistan" target="_blank" rel="noopener noreferrer" class="font-extrabold underline">@flakypakistan</a>, like the post, share on your story and DM us a screenshot.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3.5">
+              <a
+                href="https://instagram.com/flakypakistan"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 bg-[#F3E9D8] hover:bg-[#EBCB9C] text-[#1E120D] font-extrabold text-base px-7 py-4 rounded-full shadow-lg transition-transform hover:-translate-y-0.5"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Enter on @flakypakistan</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Giveaway Poster Card (WhatsApp Image 2026-11-27 at 1.12.32 PM.jpg) -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <a
+              href="https://instagram.com/flakypakistan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full max-w-[290px] rounded-[26px] overflow-hidden border-2 border-[#1E120D] shadow-2xl bg-[#F3E9D8] hover:scale-[1.03] transition-transform"
+              aria-label="Scan QR or tap to enter the Free Brownies Giveaway on @flakypakistan"
+            >
+              <img
+                src="WhatsApp Image 2026-11-27 at 1.12.32 PM.jpg"
+                alt="FLAKY Free Brownies Giveaway poster with QR code to @flakypakistan"
+                loading="lazy"
+                class="w-full h-auto object-cover block"
+              />
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. SOCIAL PROOF (3 QUOTE CARDS + 4-TILE INSTAGRAM GRID)
+       ======================================================================== -->
+  <section class="py-16 sm:py-24 px-4 sm:px-6 relative z-20">
+    <div class="max-w-6xl mx-auto space-y-16">
+      
+      <!-- 3 Customer Quote Cards -->
+      <div>
+        <div class="text-center max-w-xl mx-auto mb-10 reveal">
+          <span class="micro-label text-[#3A1F14]/75">Word on the Street</span>
+          <h2 class="font-serif-flaky italic font-black text-3xl sm:text-5xl text-[#3A1F14] mt-1">
+            First bite reactions.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <article class="bg-[#F3E9D8] p-7 rounded-[26px] border border-[#3A1F14]/15 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-[#2F7F66] mb-3" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="text-base sm:text-lg font-medium text-[#3A1F14] leading-relaxed">
+                "That crinkle top actually audibly crackled when I broke it in half. Easily the fudgiest brownie I've had in Rawalpindi."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#3A1F14]/10 flex items-center justify-between">
+              <span class="font-extrabold text-sm text-[#3A1F14]">Ayesha K.</span>
+              <span class="text-xs font-bold text-[#3A1F14]/60">Bahria Town</span>
+            </div>
+          </article>
+
+          <article class="bg-[#F3E9D8] p-7 rounded-[26px] border border-[#3A1F14]/15 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-[#2F7F66] mb-3" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="text-base sm:text-lg font-medium text-[#3A1F14] leading-relaxed">
+                "Ordered the Lotus Biscoff brownie and Double Chocolate cookie for study night—warmed them for 10 seconds and they were unreal."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#3A1F14]/10 flex items-center justify-between">
+              <span class="font-extrabold text-sm text-[#3A1F14]">Hamza R.</span>
+              <span class="text-xs font-bold text-[#3A1F14]/60">Islamabad</span>
+            </div>
+          </article>
+
+          <article class="bg-[#F3E9D8] p-7 rounded-[26px] border border-[#3A1F14]/15 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-[#2F7F66] mb-3" aria-label="5 out of 5 stars">
+                <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              </div>
+              <p class="text-base sm:text-lg font-medium text-[#3A1F14] leading-relaxed">
+                "Not overly sweet, heavy on real chocolate, and the flaky sea salt on top makes you reach for a second square immediately."
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-[#3A1F14]/10 flex items-center justify-between">
+              <span class="font-extrabold text-sm text-[#3A1F14]">Zainab M.</span>
+              <span class="text-xs font-bold text-[#3A1F14]/60">Phase 8</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 4-Tile Instagram Feed Grid Linking to @flakypakistan -->
+      <div class="reveal">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="micro-label text-[#2F7F66]">Fresh From the Oven</span>
+            <h3 class="font-serif-flaky italic font-bold text-2xl sm:text-3xl text-[#3A1F14]">
+              Follow the bake on @flakypakistan
+            </h3>
+          </div>
+          <a
+            href="https://instagram.com/flakypakistan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm font-extrabold text-[#3A1F14] hover:text-[#2F7F66] underline underline-offset-4"
+          >
+            Open Instagram &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+          <!-- IG Tile 1: Fudgy. Flaky. Fresh. Hero Post -->
+          <a href="https://instagram.com/flakypakistan" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-[24px] overflow-hidden bg-[#DFBA8E] border border-[#3A1F14]/15 shadow-sm">
+            <img
+              src="01 Hero (top-left)@1x.jpg"
+              alt="Fudgy. Flaky. Fresh. — FLAKY sea-salted crinkle-top brownies on @flakypakistan"
+              loading="lazy"
+              class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-[#1E120D]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[#F3E9D8] font-bold text-sm">
+              View Post &nearr;
+            </div>
+          </a>
+
+          <!-- IG Tile 2: Crunch, meet fudge. Almond Crunch Post -->
+          <a href="https://instagram.com/flakypakistan" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-[24px] overflow-hidden bg-[#D4B392] border border-[#3A1F14]/15 shadow-sm">
+            <img
+              src="08 Crunch meet fudge@1x.jpg"
+              alt="Crunch, meet fudge. Send this to your almond lover on @flakypakistan"
+              loading="lazy"
+              class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-[#1E120D]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[#F3E9D8] font-bold text-sm">
+              Send to Almond Lover &nearr;
+            </div>
+          </a>
+
+          <!-- IG Tile 3: The Flaky difference -->
+          <a href="https://instagram.com/flakypakistan" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-[24px] overflow-hidden bg-[#3A1F14] border border-[#3A1F14]/15 shadow-sm">
+            <img
+              src="07 The Flaky difference@1x.jpg"
+              alt="The Flaky difference — Crinkle top, Fudge centre, Flaky salt on @flakypakistan"
+              loading="lazy"
+              class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-[#1E120D]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[#F3E9D8] font-bold text-sm">
+              Save Difference &nearr;
+            </div>
+          </a>
+
+          <!-- IG Tile 4: Gourmet Brownies & Stuffed Bakery Cookies Menu -->
+          <a href="https://instagram.com/flakypakistan" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-[24px] overflow-hidden bg-[#DFBA8E] border border-[#3A1F14]/15 shadow-sm">
+            <img
+              src="menu.jpg"
+              alt="FLAKY Gourmet Brownies and Stuffed Bakery Cookies Menu on @flakypakistan"
+              loading="lazy"
+              class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-[#1E120D]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[#F3E9D8] font-bold text-sm">
+              View Menu Post &nearr;
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. HOW TO ORDER (3 STEPS + PICKUP RULES + WHATSAPP & INSTAGRAM DM CTAS)
+       ======================================================================== -->
+  <section id="order" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#EBCB9C]/65 border-t border-[#3A1F14]/15 relative z-20">
+    <div class="max-w-5xl mx-auto">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="micro-label text-[#2F7F66]">Two-Tap Ordering</span>
+        <h2 class="font-serif-flaky italic font-black text-4xl sm:text-5xl text-[#3A1F14] mt-1">
+          How to get your box.
+        </h2>
+        <p class="mt-3 text-base sm:text-lg text-[#3A1F14]/85 font-medium">
+          No complicated checkout forms. Build your box above or message us directly.
+        </p>
+      </div>
+
+      <!-- 3 Clear Steps -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 reveal">
+        <div class="bg-[#F3E9D8] p-7 rounded-[26px] border border-[#3A1F14]/15 shadow-sm relative">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#3A1F14] text-[#F3E9D8] font-extrabold text-base mb-4">1</span>
+          <h3 class="font-extrabold text-xl text-[#3A1F14]">Pick your treats</h3>
+          <p class="text-sm sm:text-base text-[#3A1F14]/80 mt-2 leading-relaxed">
+            Mix and match fudge brownies and New-york style cookie treats from the menu above to calculate your box total.
+          </p>
+        </div>
+
+        <div class="bg-[#F3E9D8] p-7 rounded-[26px] border border-[#3A1F14]/15 shadow-sm relative">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#8FAA6F] text-[#1E120D] font-extrabold text-base mb-4">2</span>
+          <h3 class="font-extrabold text-xl text-[#3A1F14]">Message us</h3>
+          <p class="text-sm sm:text-base text-[#3A1F14]/80 mt-2 leading-relaxed">
+            Tap WhatsApp or Instagram DM—your pre-filled box list is ready to send in one tap.
+          </p>
+        </div>
+
+        <div class="bg-[#F3E9D8] p-7 rounded-[26px] border border-[#3A1F14]/15 shadow-sm relative">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#2F7F66] text-[#F3E9D8] font-extrabold text-base mb-4">3</span>
+          <h3 class="font-extrabold text-xl text-[#3A1F14]">Pick up / delivery</h3>
+          <p class="text-sm sm:text-base text-[#3A1F14]/80 mt-2 leading-relaxed">
+            Baked fresh just before your slot. Pick up in Phase 8 or arrange rider delivery across RWP/ISB.
+          </p>
+        </div>
+      </div>
+
+      <!-- Key Order Details Pill Box -->
+      <div class="bg-[#F3E9D8] rounded-[28px] p-6 sm:p-8 border-2 border-[#3A1F14]/20 shadow-md mb-9 reveal">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 text-center sm:text-left">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-2xl bg-[#8FAA6F]/30 text-[#3A1F14] flex items-center justify-center font-extrabold">&#128205;</span>
+            <div>
+              <span class="micro-label text-[11px] text-[#3A1F14]/70 block">Pickup Location</span>
+              <strong class="text-sm sm:text-base text-[#3A1F14]">Phase 8, Bahria Town, Rawalpindi</strong>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-2xl bg-[#8FAA6F]/30 text-[#3A1F14] flex items-center justify-center font-extrabold">&#9200;</span>
+            <div>
+              <span class="micro-label text-[11px] text-[#3A1F14]/70 block">Lead Time</span>
+              <strong class="text-sm sm:text-base text-[#3A1F14]">Place order at least 1 day prior to pickup</strong>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-2xl bg-[#8FAA6F]/30 text-[#3A1F14] flex items-center justify-center font-extrabold">&#127873;</span>
+            <div>
+              <span class="micro-label text-[11px] text-[#3A1F14]/70 block">Gifting &amp; Events</span>
+              <strong class="text-sm sm:text-base text-[#3A1F14]">Custom gift boxes &amp; event orders on request</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Big Direct Action Buttons: WhatsApp & Instagram DM -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+        <button
+          type="button"
+          onclick="sendWhatsAppOrder()"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#3A1F14] hover:bg-[#1E120D] text-[#F3E9D8] font-extrabold text-lg px-9 py-4.5 py-4 rounded-full shadow-xl transition-transform hover:-translate-y-0.5 cursor-pointer"
+        >
+          <!-- WhatsApp SVG Icon -->
+          <svg class="w-6 h-6 text-[#8FAA6F]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.661 1.435 5.171L2 22l4.969-1.404A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+          </svg>
+          <span>Order on WhatsApp</span>
+        </button>
+
+        <a
+          href="https://instagram.com/flakypakistan"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="copyOrderSummarySilently()"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#F3E9D8] hover:bg-[#3A1F14] text-[#3A1F14] hover:text-[#F3E9D8] font-extrabold text-lg px-9 py-4 rounded-full border-2 border-[#3A1F14] shadow-md transition-colors"
+        >
+          <span>Instagram DM (@flakypakistan)</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       10. FOOTER ON DEEP ESPRESSO (#1E120D)
+       ======================================================================== -->
+  <footer class="bg-[#1E120D] text-[#F3E9D8] pt-16 pb-28 sm:pb-16 px-4 sm:px-6 relative z-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#F3E9D8]/15">
+        
+        <!-- Brand Column with Real FLAKY Logo -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl overflow-hidden bg-[#D4B392] shrink-0 border border-[#F3E9D8]/20">
+              <img
+                src="flaky_square_2.jpg"
+                alt="FLAKY logo"
+                onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='flaky_square.jpg';}"
+                class="w-full h-full object-cover scale-[1.2]"
+              />
+            </div>
+            <span class="text-3xl font-extrabold tracking-tight uppercase text-[#F3E9D8]">
+              FLAKY<span class="text-[#8FAA6F]">.</span>
+            </span>
+          </div>
+          <p class="font-serif-flaky italic text-2xl text-[#EBCB9C]">
+            Crack it open. Fudgy. FLAKY. Fresh.
+          </p>
+          <p class="text-sm text-[#F3E9D8]/75 max-w-sm leading-relaxed">
+            Small-batch FLAKY crinkle-top fudge brownies and New-york style cookie treats baked fresh in Islamabad/Rawalpindi.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-3">
+          <span class="micro-label text-[#8FAA6F] block">Explore</span>
+          <ul class="space-y-2.5 text-sm font-bold text-[#F3E9D8]/90">
+            <li><a href="#menu" class="hover:text-[#8FAA6F] transition-colors">Menu</a></li>
+            <li><a href="#crack-open" class="hover:text-[#8FAA6F] transition-colors">Crack It Open</a></li>
+            <li><a href="#story" class="hover:text-[#8FAA6F] transition-colors">Our Story</a></li>
+            <li><a href="#giveaway" class="hover:text-[#8FAA6F] transition-colors">Free Brownies?! Giveaway</a></li>
+            <li><a href="#order" class="hover:text-[#8FAA6F] transition-colors">How to Order</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Location -->
+        <div class="md:col-span-4 space-y-3">
+          <span class="micro-label text-[#8FAA6F] block">Say Hello &amp; Order</span>
+          <ul class="space-y-2.5 text-sm text-[#F3E9D8]/90">
+            <li>
+              <a href="https://instagram.com/flakypakistan" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-[#8FAA6F] transition-colors">
+                Instagram: @flakypakistan
+              </a>
+            </li>
+            <li>
+              <a href="mailto:Flakypakistan@gmail.com" class="font-bold hover:text-[#8FAA6F] transition-colors">
+                Email: Flakypakistan@gmail.com
+              </a>
+            </li>
+            <li class="text-[#F3E9D8]/75">
+              Pickup: Phase 8, Bahria Town, Rawalpindi
+            </li>
+            <li class="text-[#EBCB9C] font-semibold">
+              Baked fresh in Islamabad/Rawalpindi
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F3E9D8]/60">
+        <p>&copy; <span id="current-year"></span> FLAKY Pakistan. All rights reserved. Small-batch baked with real butter &amp; dark chocolate.</p>
+        <p>Please place orders at least 1 day prior to pickup.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       STICKY MOBILE FLOATING "ORDER ON WHATSAPP" BAR (390px FIRST)
+       ======================================================================== -->
+  <div class="fixed bottom-3 inset-x-3 z-40 md:hidden">
+    <div class="bg-[#1E120D]/95 backdrop-blur-md text-[#F3E9D8] rounded-full p-2 pl-4 shadow-2xl border border-[#F3E9D8]/15 flex items-center justify-between gap-2">
+      <button type="button" onclick="toggleCartDrawer(true)" class="text-left focus:outline-none">
+        <span class="block text-[11px] uppercase tracking-wider text-[#8FAA6F] font-extrabold">
+          Your Box (<span id="mobile-bar-count">0</span>)
+        </span>
+        <span class="block text-sm font-extrabold">
+          PKR <span id="mobile-bar-total">0</span>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        onclick="sendWhatsAppOrder()"
+        class="inline-flex items-center gap-2 bg-[#8FAA6F] hover:bg-[#a1bd7f] text-[#1E120D] font-extrabold text-sm px-5 py-3 rounded-full shadow-md active:scale-95 transition-transform"
+      >
+        <span>Order on WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE SLIDE-OVER CART / ORDER BUILDER DRAWER
+       ======================================================================== -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-[#1E120D]/60 backdrop-blur-xs z-50 hidden transition-opacity" aria-hidden="true"></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-[#F3E9D8] text-[#3A1F14] z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Your FLAKY Order Box"
+    aria-hidden="true"
+  >
+    <!-- Drawer Header -->
+    <div class="p-5 sm:p-6 border-b border-[#3A1F14]/15 flex items-center justify-between bg-[#EBCB9C]/50">
+      <div>
+        <span class="micro-label text-[#2F7F66]">Two-Tap Checkout</span>
+        <h3 class="font-serif-flaky italic font-black text-2xl sm:text-3xl text-[#3A1F14]">Your FLAKY Box</h3>
+      </div>
+      <button
+        type="button"
+        onclick="toggleCartDrawer(false)"
+        class="w-10 h-10 rounded-full bg-[#F3E9D8] border border-[#3A1F14]/20 flex items-center justify-center font-bold text-lg hover:bg-[#3A1F14] hover:text-[#F3E9D8] transition-colors cursor-pointer"
+        aria-label="Close order drawer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Drawer Body: Itemized List + Pickup Note -->
+    <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+      <div id="cart-items-container" class="space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Optional Pickup Day / Custom Note -->
+      <div class="pt-3 border-t border-[#3A1F14]/15 space-y-2">
+        <label for="order-note" class="block text-xs font-extrabold uppercase tracking-wider text-[#3A1F14]/80">
+          Preferred Pickup Day / Custom Box Note (Optional)
+        </label>
+        <input
+          id="order-note"
+          type="text"
+          placeholder="e.g., Tomorrow 5 PM, Phase 8 pickup / Gift note"
+          class="w-full px-4 py-3 rounded-2xl bg-white/80 border border-[#3A1F14]/20 text-sm font-medium text-[#3A1F14] placeholder:text-[#3A1F14]/45 focus:outline-none focus:border-[#3A1F14]"
+        />
+        <p class="text-xs text-[#3A1F14]/75">
+          Reminder: Baked fresh to order—please place orders at least <strong>1 day prior</strong> to pickup in Phase 8, Bahria Town, Rawalpindi.
+        </p>
+      </div>
+    </div>
+
+    <!-- Drawer Footer: PKR Total + WhatsApp & Copy Summary Buttons -->
+    <div class="p-5 sm:p-6 border-t border-[#3A1F14]/15 bg-[#EBCB9C]/45 space-y-3">
+      <div class="flex items-center justify-between text-lg font-extrabold">
+        <span>Estimated Total</span>
+        <span>PKR <span id="drawer-total">0</span></span>
+      </div>
+
+      <button
+        type="button"
+        onclick="sendWhatsAppOrder()"
+        class="w-full inline-flex items-center justify-center gap-2.5 bg-[#3A1F14] hover:bg-[#1E120D] text-[#F3E9D8] font-extrabold text-base py-4 px-6 rounded-full shadow-lg transition-transform active:scale-95 cursor-pointer"
+      >
+        <span>Send Order via WhatsApp</span>
+      </button>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onclick="copyOrderSummary()"
+          class="w-full inline-flex items-center justify-center gap-1.5 bg-[#F3E9D8] hover:bg-[#8FAA6F]/30 text-[#3A1F14] font-bold text-xs py-3 px-3 rounded-full border border-[#3A1F14]/20 cursor-pointer"
+        >
+          <span id="copy-btn-label">Copy Order Text</span>
+        </button>
+
+        <a
+          href="https://instagram.com/flakypakistan"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="copyOrderSummarySilently()"
+          class="w-full inline-flex items-center justify-center gap-1.5 bg-[#F3E9D8] hover:bg-[#8FAA6F]/30 text-[#3A1F14] font-bold text-xs py-3 px-3 rounded-full border border-[#3A1F14]/20"
+        >
+          <span>Open IG DM</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification (Replaces alert() cleanly) -->
+  <div
+    id="flaky-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-[#1E120D] text-[#F3E9D8] px-5 py-3 rounded-full shadow-2xl border border-[#8FAA6F]/50 text-sm font-bold flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-[#8FAA6F]"></span>
+    <span id="flaky-toast-msg">Added to your FLAKY box!</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: MENU CATALOG, CART BUILDER, WHATSAPP GENERATOR & ANIMATIONS
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       1. BRAND ORDER CONFIGURATION (EDIT WHATSAPP NUMBER HERE)
+       ======================================================================== */
+    const FLAKY_CONFIG = {
+      whatsappNumber: "923014579977", // Optional: add international format e.g. "923001234567" to open direct chat
+      pickupLocation: "Phase 8, Bahria Town, Rawalpindi"
+    };
+
+    /* ========================================================================
+       2. EXACT MENU CATALOG WIRED TO YOUR ATTACHED PRODUCT PHOTOS
+       ======================================================================== */
+    const MENU_ITEMS = [
+      // GROUP 1: FUDGE BROWNIES
+      {
+        id: "classic-fudgy-brownie",
+        category: "brownies",
+        name: "Classic Fudgy Brownie",
+        price: 350,
+        description: "Glossy paper-thin crinkle top over a dense, molten dark chocolate fudge centre.",
+        imageSrc: "Gemini_Generated_Image_cvii4kcvii4kcvii.jpg",
+        available: true
+      },
+      {
+        id: "roasted-almond-crunch-brownie",
+        category: "brownies",
+        name: "Roasted Almond Crunch Brownie",
+        price: 400,
+        description: "Our signature fudge base loaded with toasted California almonds for a clean snap.",
+        imageSrc: "Gemini_Generated_Image_5t1orj5t1orj5t1o.jpg",
+        available: true
+      },
+      {
+        id: "walnut-crunch-brownie",
+        category: "brownies",
+        name: "Walnut Crunch Brownie",
+        price: 400,
+        description: "Toasted walnut halves folded into rich dark chocolate crinkle fudge with flaky sea salt.",
+        imageSrc: "Gemini_Generated_Image_d9i5qfd9i5qfd9i5.jpg",
+        available: true
+      },
+      {
+        id: "peanut-butter-fudge-brownie",
+        category: "brownies",
+        name: "Peanut Butter Fudge Brownie",
+        price: 450,
+        description: "Rich dark chocolate fudge swirled with creamy roasted peanut butter and flaky salt.",
+        imageSrc: "Gemini_Generated_Image_q5ibkbq5ibkbq5ib.jpg",
+        available: true
+      },
+      {
+        id: "lotus-biscoff-fudge-brownie",
+        category: "brownies",
+        name: "Lotus Biscoff Fudge Brownie",
+        price: 450,
+        description: "Caramelized Biscoff spread melted into warm fudge, crowned with a spiced biscuit swirl.",
+        imageSrc: "Gemini_Generated_Image_7jnspg7jnspg7jns.jpg",
+        available: true
+      },
+      {
+        id: "pistachio-kunafa-coming-soon",
+        category: "brownies",
+        name: "Pistachio Kunafa",
+        price: null,
+        badge: "Coming soon flavor",
+        description: "Crisp toasted kunafa strands and roasted pistachio cream paired with dark fudge.",
+        imageSrc: "Gemini_Generated_Image_ms4b3oms4b3oms4b.jpg",
+        available: false
+      },
+
+      // GROUP 2: NEW-YORK STYLE COOKIE
+      {
+        id: "classic-chocolate-chunk-cookie",
+        category: "cookies",
+        name: "Classic Chocolate Chunk Cookie",
+        price: 350,
+        description: "Thick, golden-edged brown-butter dough stuffed with pools of dark chocolate chunks and sea salt.",
+        imageSrc: "Gemini_Generated_Image_lrlfa5lrlfa5lrlf.jpg",
+        available: true
+      },
+      {
+        id: "double-chocolate-cookie",
+        category: "cookies",
+        name: "Double Chocolate Cookie",
+        price: 350,
+        description: "Deep cocoa dough baked crisp outside, molten dark chocolate fudge inside.",
+        imageSrc: "Gemini_Generated_Image_lv1blzlv1blzlv1b.jpg",
+        available: true
+      }
+    ];
+
+    /* ========================================================================
+       3. CART STATE & MENU CARD RENDERING
+       ======================================================================== */
+    let cart = {}; // { itemId: quantity }
+
+    function renderMenu() {
+      const browniesGrid = document.getElementById("brownies-grid");
+      const cookiesGrid = document.getElementById("cookies-grid");
+
+      browniesGrid.innerHTML = "";
+      cookiesGrid.innerHTML = "";
+
+      MENU_ITEMS.forEach((item) => {
+        const qty = cart[item.id] || 0;
+        const card = document.createElement("article");
+        card.className = "product-card p-4 sm:p-5 flex flex-col justify-between reveal";
+        card.setAttribute("data-tilt-card", "true");
+
+        const badgeHTML = !item.available
+          ? `<span class="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 bg-[#1E120D] text-[#F3E9D8] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md">
+               <span class="w-2 h-2 rounded-full bg-[#8FAA6F]"></span>
+               ${item.badge}
+             </span>`
+          : "";
+
+        const priceHTML = item.available
+          ? `<span class="text-lg font-extrabold text-[#3A1F14]">PKR ${item.price}</span>`
+          : `<span class="text-xs font-extrabold uppercase tracking-wider text-[#2F7F66]">Limited Drop</span>`;
+
+        let actionHTML = "";
+        if (!item.available) {
+          actionHTML = `
+            <a
+              href="https://instagram.com/flakypakistan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 bg-[#DFBA8E]/55 hover:bg-[#DFBA8E]/85 text-[#3A1F14] font-bold text-sm py-3 px-4 rounded-full border border-[#3A1F14]/20 transition-colors"
+            >
+              <span>Follow @flakypakistan for drop</span>
+            </a>
+          `;
+        } else if (qty === 0) {
+          actionHTML = `
+            <button
+              type="button"
+              onclick="updateItemQty('${item.id}', 1)"
+              class="w-full inline-flex items-center justify-center gap-2 bg-[#3A1F14] hover:bg-[#1E120D] text-[#F3E9D8] font-bold text-sm py-3.5 px-5 rounded-full shadow-sm transition-all active:scale-95 cursor-pointer"
+            >
+              <span>+ Add to order</span>
+            </button>
+          `;
+        } else {
+          actionHTML = `
+            <div class="w-full flex items-center justify-between bg-[#8FAA6F]/30 border border-[#3A1F14]/20 rounded-full p-1">
+              <button
+                type="button"
+                onclick="updateItemQty('${item.id}', -1)"
+                class="w-10 h-10 rounded-full bg-[#F3E9D8] hover:bg-[#3A1F14] text-[#3A1F14] hover:text-[#F3E9D8] font-extrabold text-lg flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Decrease quantity of ${item.name}"
+              >&minus;</button>
+              <span class="font-extrabold text-sm text-[#3A1F14]">${qty} in box</span>
+              <button
+                type="button"
+                onclick="updateItemQty('${item.id}', 1)"
+                class="w-10 h-10 rounded-full bg-[#3A1F14] hover:bg-[#1E120D] text-[#F3E9D8] font-extrabold text-lg flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Increase quantity of ${item.name}"
+              >+</button>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div>
+            <!-- Real Studio Product Photography Blended Seamlessly on #DFBA8E -->
+            <div class="product-media-wrap aspect-[4/3] mb-4 flex items-center justify-center">
+              ${badgeHTML}
+              <img
+                src="${item.imageSrc}"
+                alt="${item.name} — FLAKY Pakistan"
+                loading="lazy"
+                class="product-media-inner w-full h-full object-cover object-center block"
+              />
+            </div>
+
+            <!-- Title & Price -->
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <h4 class="font-extrabold text-xl text-[#3A1F14] leading-snug">${item.name}</h4>
+              <div class="shrink-0 pt-0.5">${priceHTML}</div>
+            </div>
+
+            <!-- One-Line Description -->
+            <p class="text-sm text-[#3A1F14]/80 leading-relaxed mb-5">
+              ${item.description}
+            </p>
+          </div>
+
+          <div>
+            ${actionHTML}
+          </div>
+        `;
+
+        if (item.category === "brownies") {
+          browniesGrid.appendChild(card);
+        } else {
+          cookiesGrid.appendChild(card);
+        }
+      });
+
+      initCardTilt();
+      observeReveals();
+    }
+
+    /* ========================================================================
+       4. CART ACTIONS, DRAWER & WHATSAPP / INSTAGRAM ORDER SUMMARY
+       ======================================================================== */
+    function updateItemQty(itemId, delta) {
+      const current = cart[itemId] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = next;
+      }
+
+      renderMenu();
+      updateCartUI();
+
+      if (delta > 0) {
+        const item = MENU_ITEMS.find((m) => m.id === itemId);
+        showToast(`Added ${item.name} to your box`);
+      }
+    }
+
+    function getCartSummary() {
+      let totalCount = 0;
+      let totalPKR = 0;
+      const lines = [];
+
+      MENU_ITEMS.forEach((item) => {
+        const qty = cart[item.id] || 0;
+        if (qty > 0 && item.price) {
+          const lineTotal = qty * item.price;
+          totalCount += qty;
+          totalPKR += lineTotal;
+          lines.push({
+            id: item.id,
+            name: item.name,
+            qty,
+            price: item.price,
+            lineTotal
+          });
+        }
+      });
+
+      return { totalCount, totalPKR, lines };
+    }
+
+    function updateCartUI() {
+      const { totalCount, totalPKR, lines } = getCartSummary();
+
+      document.getElementById("header-cart-count").textContent = totalCount;
+      document.getElementById("mobile-bar-count").textContent = totalCount;
+      document.getElementById("mobile-bar-total").textContent = totalPKR.toLocaleString();
+      document.getElementById("drawer-total").textContent = totalPKR.toLocaleString();
+
+      const container = document.getElementById("cart-items-container");
+      if (lines.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-3xl bg-white/50 border border-dashed border-[#3A1F14]/25">
+            <p class="font-serif-flaky italic text-2xl text-[#3A1F14] mb-1">Your box is empty.</p>
+            <p class="text-sm text-[#3A1F14]/75">Add a few fudgy brownies or stuffed cookies from the menu to build your order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lines
+        .map(
+          (line) => `
+          <div class="flex items-center justify-between gap-3 bg-white/80 p-3.5 rounded-2xl border border-[#3A1F14]/12">
+            <div>
+              <h4 class="font-extrabold text-sm text-[#3A1F14]">${line.name}</h4>
+              <span class="text-xs font-bold text-[#3A1F14]/70">PKR ${line.price} each &middot; Subtotal PKR ${line.lineTotal.toLocaleString()}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="updateItemQty('${line.id}', -1)" class="w-8 h-8 rounded-full bg-[#F3E9D8] border border-[#3A1F14]/20 font-extrabold text-sm cursor-pointer">&minus;</button>
+              <span class="w-5 text-center font-extrabold text-sm">${line.qty}</span>
+              <button type="button" onclick="updateItemQty('${line.id}', 1)" class="w-8 h-8 rounded-full bg-[#3A1F14] text-[#F3E9D8] font-extrabold text-sm cursor-pointer">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function buildFormattedOrderMessage() {
+      const { totalCount, totalPKR, lines } = getCartSummary();
+      const noteInput = document.getElementById("order-note");
+      const customNote = noteInput ? noteInput.value.trim() : "";
+
+      if (totalCount === 0) {
+        return `Hi FLAKY! I'd love to place a fresh fudge brownie / New-york style cookie order for pickup in Phase 8, Bahria Town, Rawalpindi. Can you share today's availability?`;
+      }
+
+      const itemLines = lines
+        .map((l) => `• ${l.qty}x ${l.name} — PKR ${l.lineTotal.toLocaleString()}`)
+        .join("\n");
+
+      let message = `Hi FLAKY! I'd like to place an order:\n\n${itemLines}\n\nTotal: PKR ${totalPKR.toLocaleString()}\nPickup/Location: ${FLAKY_CONFIG.pickupLocation} (1-day advance order)`;
+
+      if (customNote) {
+        message += `\nNote: ${customNote}`;
+      }
+
+      return message;
+    }
+
+    function sendWhatsAppOrder() {
+      const text = encodeURIComponent(buildFormattedOrderMessage());
+      const base = FLAKY_CONFIG.whatsappNumber
+        ? `https://wa.me/${FLAKY_CONFIG.whatsappNumber}?text=${text}`
+        : `https://wa.me/?text=${text}`;
+      window.open(base, "_blank", "noopener,noreferrer");
+    }
+
+    function copyOrderSummary() {
+      const text = buildFormattedOrderMessage();
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        const label = document.getElementById("copy-btn-label");
+        if (label) {
+          label.textContent = "Copied!";
+          setTimeout(() => (label.textContent = "Copy Order Text"), 2000);
+        }
+        showToast("Order summary copied — paste into IG DM!");
+      } catch (err) {
+        showToast("Ready to message @flakypakistan!");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyOrderSummarySilently() {
+      const { totalCount } = getCartSummary();
+      if (totalCount > 0) {
+        copyOrderSummary();
+      }
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById("cart-drawer");
+      const backdrop = document.getElementById("cart-backdrop");
+      if (open) {
+        backdrop.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+        drawer.setAttribute("aria-hidden", "false");
+      } else {
+        backdrop.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+        drawer.setAttribute("aria-hidden", "true");
+      }
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById("mobile-drawer");
+      const btn = document.getElementById("mobile-menu-btn");
+      const isHidden = drawer.classList.contains("hidden");
+      const shouldOpen = typeof forceState === "boolean" ? forceState : isHidden;
+
+      drawer.classList.toggle("hidden", !shouldOpen);
+      btn.setAttribute("aria-expanded", String(shouldOpen));
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById("flaky-toast");
+      const msgEl = document.getElementById("flaky-toast-msg");
+      msgEl.textContent = msg;
+      toast.classList.remove("opacity-0", "-translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    /* ========================================================================
+       5. INTERACTIVE "CRACK IT OPEN" SCROLL & TAP SPLIT MECHANIC
+       ======================================================================== */
+    function initCrackItOpen() {
+      const stage = document.getElementById("crack-stage");
+      const leftHalf = document.getElementById("crack-left");
+      const rightHalf = document.getElementById("crack-right");
+      const hint = document.getElementById("crack-hint");
+      let manuallyCracked = false;
+
+      function applySplit(progress) {
+        const p = Math.max(0, Math.min(1, progress));
+        const shiftX = p * 115;
+        const shiftY = p * 14;
+        const rot = p * 6;
+
+        leftHalf.style.transform = `translate3d(-${shiftX}px, -${shiftY}px, 0) rotate(-${rot}deg)`;
+        rightHalf.style.transform = `translate3d(${shiftX}px, ${shiftY}px, 0) rotate(${rot}deg)`;
+
+        if (hint) {
+          hint.style.opacity = p > 0.3 ? "0" : "1";
+        }
+      }
+
+      function toggleManualCrack() {
+        manuallyCracked = !manuallyCracked;
+        applySplit(manuallyCracked ? 1 : 0);
+      }
+
+      stage.addEventListener("click", toggleManualCrack);
+      stage.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleManualCrack();
+        }
+      });
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (manuallyCracked) return;
+          const rect = stage.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const progress = (vh * 0.8 - rect.top) / (vh * 0.45);
+          applySplit(progress);
+        },
+        { passive: true }
+      );
+    }
+
+    /* ========================================================================
+       6. FALLING FLAKY SEA-SALT CRYSTAL PARTICLES (HERO CANVAS)
+       ======================================================================== */
+    function initSaltParticles() {
+      const canvas = document.getElementById("salt-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+      }
+
+      function createFlakes() {
+        const count = width < 640 ? 22 : 38;
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 2.5 + Math.random() * 4.5,
+          speedY: 0.25 + Math.random() * 0.55,
+          speedX: (Math.random() - 0.5) * 0.28,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.015,
+          opacity: 0.35 + Math.random() * 0.45
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        flakes.forEach((f) => {
+          f.y += f.speedY;
+          f.x += f.speedX;
+          f.angle += f.spin;
+
+          if (f.y > height + 10) {
+            f.y = -10;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 10) f.x = -10;
+          if (f.x < -10) f.x = width + 10;
+
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.angle);
+          ctx.fillStyle = `rgba(243, 233, 216, ${f.opacity})`;
+          // Pyramid-like flaky salt crystal polygon
+          ctx.beginPath();
+          ctx.moveTo(0, -f.size);
+          ctx.lineTo(f.size * 1.1, 0);
+          ctx.lineTo(0, f.size * 0.8);
+          ctx.lineTo(-f.size * 0.9, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      createFlakes();
+      animate();
+
+      window.addEventListener("resize", () => {
+        resize();
+        createFlakes();
+      });
+    }
+
+    /* ========================================================================
+       7. DESKTOP CURSOR GLOW, 3D CARD TILT & SCROLL REVEALS
+       ======================================================================== */
+    function initCursorGlow() {
+      const glow = document.getElementById("cursor-glow");
+      if (!glow) return;
+
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          glow.style.transform = `translate3d(${e.clientX - 220}px, ${e.clientY - 220}px, 0)`;
+        },
+        { passive: true }
+      );
+    }
+
+    function initCardTilt() {
+      const cards = document.querySelectorAll("[data-tilt-card='true']");
+      cards.forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)";
+        });
+      });
+    }
+
+    function observeReveals() {
+      const elements = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        elements.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    /* ========================================================================
+       8. INITIALIZE APP ON LOAD
+       ======================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+      renderMenu();
+      updateCartUI();
+      initCrackItOpen();
+      initSaltParticles();
+      initCursorGlow();
+      observeReveals();
+    });
+  </script>
+</body>
+</html>
